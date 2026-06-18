@@ -365,7 +365,7 @@ function M.refresh(explorer)
   elseif explorer.base_revision then
     git.get_diff_revision(explorer.base_revision, explorer.git_root, process_result)
   else
-    git.get_status(explorer.git_root, process_result)
+    git.get_status(explorer.git_root, process_result, { show_untracked = config.options.explorer.show_untracked })
   end
 end
 

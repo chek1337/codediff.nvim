@@ -333,9 +333,15 @@ end
 --   staged = { { path = "file.txt", status = "M"|"A"|"D" } },
 --   conflicts = { { path = "file.txt", status = "!" } }
 -- }
-function M.get_status(git_root, callback)
+-- opts (optional):
+--   show_untracked = true|false (default true) — when false, git skips untracked
+--     enumeration (-uno instead of -uall). Much faster in large repos and yields
+--     only tracked changes.
+function M.get_status(git_root, callback, opts)
+  opts = opts or {}
+  local untracked_flag = opts.show_untracked == false and "-uno" or "-uall"
   run_git_async(
-    { "status", "--porcelain", "-uall", "-M" }, -- -M to detect renames
+    { "status", "--porcelain", untracked_flag, "-M" }, -- -M to detect renames
     { cwd = git_root },
     function(err, output)
       if err then

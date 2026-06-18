@@ -66,6 +66,7 @@ M.defaults = {
     file_filter = {
       ignore = { ".git/**", ".jj/**" }, -- Glob patterns to hide (e.g., {"*.lock", "dist/*"})
     },
+    show_untracked = true, -- Show untracked files in status mode. Set false to list only tracked files; this also makes `git status` skip untracked enumeration (-uno instead of -uall), which is much faster in large repos with many untracked files (e.g. node_modules, build output)
     focus_on_select = false, -- Jump to modified pane after selecting a file (default: stay in explorer)
     auto_open_on_cursor = false, -- Rebind j/k/Down/Up in the explorer to also open the file under the cursor
     flatten_dirs = true, -- Flatten single-child directory chains in tree view (e.g., src/components/ui/)

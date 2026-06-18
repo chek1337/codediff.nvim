@@ -216,6 +216,7 @@ Setup entry point:
       file_filter = {
         ignore = { ".git/**", ".jj/**" },
       },
+      show_untracked = true,    -- false = only tracked files (faster: git status -uno)
       status_right_margin = 1,
       visible_groups = {
         staged = true,

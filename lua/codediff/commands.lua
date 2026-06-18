@@ -408,7 +408,7 @@ local function handle_explorer(revision, revision2, global_opts)
       git.get_status(git_root, function(err_status, status_result)
         -- Pass nil for revisions to enable "Status Mode" in explorer (separate Staged/Unstaged groups)
         process_status(err_status, status_result, nil, nil)
-      end)
+      end, { show_untracked = config.options.explorer.show_untracked })
     end
   end
 
