@@ -172,6 +172,13 @@ function M.setup(explorer)
     end, vim.tbl_extend("force", map_options, { buffer = split.bufnr, desc = "Toggle Staged Changes visibility" }))
   end
 
+  -- Toggle untracked files visibility (status mode only)
+  if explorer_keymaps.toggle_untracked then
+    vim.keymap.set("n", explorer_keymaps.toggle_untracked, function()
+      actions_module.toggle_untracked(explorer)
+    end, vim.tbl_extend("force", map_options, { buffer = split.bufnr, desc = "Toggle untracked files visibility" }))
+  end
+
   -- Fold keymaps (Vim-style: zo/zO/zc/zC/za/zA/zR/zM)
   tree_utils.setup_fold_keymaps({
     tree = tree,

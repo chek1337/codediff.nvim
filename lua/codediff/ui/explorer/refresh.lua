@@ -365,7 +365,12 @@ function M.refresh(explorer)
   elseif explorer.base_revision then
     git.get_diff_revision(explorer.base_revision, explorer.git_root, process_result)
   else
-    git.get_status(explorer.git_root, process_result, { show_untracked = config.options.explorer.show_untracked })
+    -- Prefer the runtime-toggleable per-explorer state; fall back to config default.
+    local show_untracked = explorer.show_untracked
+    if show_untracked == nil then
+      show_untracked = config.options.explorer.show_untracked
+    end
+    git.get_status(explorer.git_root, process_result, { show_untracked = show_untracked })
   end
 end
 

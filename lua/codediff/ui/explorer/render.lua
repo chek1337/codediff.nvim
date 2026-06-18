@@ -188,6 +188,7 @@ function M.create(status_result, git_root, tabpage, width, base_revision, target
     current_selection = nil, -- Full file selection used to replay current state
     is_hidden = explorer_config.hidden, -- Track visibility state
     visible_groups = vim.deepcopy(explorer_config.visible_groups or { staged = true, unstaged = true, conflicts = true }),
+    show_untracked = explorer_config.show_untracked ~= false, -- Runtime-toggleable; seeded from config
   }
 
   -- File selection callback - manages its own lifecycle

@@ -85,6 +85,7 @@ local function build_sections(keymaps, is_explorer, is_history, is_conflict)
         { ekm.restore, "Discard changes to file" },
         { ekm.toggle_changes, "Toggle Changes visibility" },
         { ekm.toggle_staged, "Toggle Staged visibility" },
+        { ekm.toggle_untracked, "Toggle untracked files" },
         { ekm.fold_open, "Open fold" },
         { ekm.fold_open_recursive, "Open fold recursively" },
         { ekm.fold_close, "Close fold" },

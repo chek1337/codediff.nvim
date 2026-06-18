@@ -188,6 +188,24 @@ function M.toggle_group(explorer, group_name)
   vim.notify(label .. ": " .. state, vim.log.levels.INFO)
 end
 
+-- Toggle whether untracked files are listed (status mode only)
+function M.toggle_untracked(explorer)
+  if not explorer then
+    return
+  end
+
+  -- Seed from config on first toggle if not yet tracked on the explorer
+  if explorer.show_untracked == nil then
+    explorer.show_untracked = config.options.explorer.show_untracked ~= false
+  end
+
+  explorer.show_untracked = not explorer.show_untracked
+  refresh_module.refresh(explorer)
+
+  local state = explorer.show_untracked and "shown" or "hidden"
+  vim.notify("Untracked files: " .. state, vim.log.levels.INFO)
+end
+
 -- Stage/unstage a file by path and group (lower-level function)
 -- This can be called from anywhere with explicit path and group
 -- @param git_root: git repository root
